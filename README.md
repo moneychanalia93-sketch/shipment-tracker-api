@@ -1,11 +1,8 @@
-# shipment-tracker-api
+# Shipment tracking API
 
-A small REST API that tracks shipments through five states: `created`, `packed`, `shipped`, `delivered`, `cancelled`.
+A Python REST API tracks shipments through five states in SQLite. Each successful change adds a history entry.
 
-It uses only the Python standard library (`http.server`, `sqlite3`, `json`, `unittest`). There is nothing to install. Python 3.13 was used; any recent Python 3 should work.
-
-> Built with AI assistance (Kiro). I designed the rules, reviewed the code, and ran the tests.
-> This is a learning project. It has not been used in production.
+A rejected transition returns HTTP 409. The [API tests](tests/test_api.py) also check the history after a failed request, since an error response alone cannot show whether the database changed.
 
 ## What it does
 
@@ -237,3 +234,7 @@ tests/                 unittest tests
 ## License
 
 MIT. See `LICENSE`.
+
+## Development notes
+
+I designed the shipment transition rules, reviewed the code and ran the tests. I used Kiro for AI assistance during development. This project has not been deployed in production.
